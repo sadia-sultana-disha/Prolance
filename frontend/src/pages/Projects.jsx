@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api";
+import ProposalForm from "./ProposalForm";
 
 const empty = { title: "", description: "", category: "", budget_min: "", budget_max: "",
   deadline: "", skills: "", deliverables: "", beginner_friendly: false };
@@ -80,6 +81,8 @@ export default function Projects() {
           <p>{p.category} | {p.budget_min} - {p.budget_max} | {p.deadline}</p>
           <p>Skills: {p.skills}</p>
           <p>By {p.client_name} | {p.status}</p>
+          {p.match && <p>Skill match: {p.match.percent}% | Missing: {p.match.missing.join(", ")}</p>}
+          {me?.role === "freelancer" && p.status === "open" && <ProposalForm projectId={p.id} />}
           {me?.username === p.client_name && (
             <>
               <button onClick={() => toggle(p)}>Open/Close</button>

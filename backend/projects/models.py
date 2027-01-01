@@ -14,3 +14,15 @@ class Project(models.Model):
     beginner_friendly = models.BooleanField(default=False)
     status = models.CharField(max_length=10, choices=[("open", "Open"), ("closed", "Closed")], default="open")
     created_at = models.DateTimeField(auto_now_add=True)
+
+class Proposal(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="proposals")
+    freelancer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    description = models.TextField()
+    price = models.PositiveIntegerField()
+    days = models.PositiveIntegerField()
+    status = models.CharField(max_length=10, default="pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["project", "freelancer"], name="one_proposal")]
